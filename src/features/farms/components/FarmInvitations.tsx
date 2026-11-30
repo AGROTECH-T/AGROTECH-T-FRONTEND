@@ -13,6 +13,7 @@
  */
 
 import { CharLeft } from "../../../components/ui/CharLeft.tsx";
+import { EMAIL_MAX } from "../../../limits.ts";
 import { useEffect, useReducer, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { ConfirmDialog } from "../../../components/ui/ConfirmDialog.tsx";
 import { fetchRolesPermisos } from "../../configuracion/services/rolesPermisos.ts";
@@ -513,7 +514,7 @@ export function FarmInvitations({
               name="email"
               inputMode="email"
               autoComplete="off"
-              maxLength={25}
+              maxLength={EMAIL_MAX}
               placeholder="persona@ejemplo.com"
               value={email}
               disabled={submitting}
@@ -523,7 +524,7 @@ export function FarmInvitations({
                 setFieldErrors((current) => ({ ...current, email: undefined }));
               }}
             />
-            <CharLeft value={email} max={25} />
+            <CharLeft value={email} max={EMAIL_MAX} />
             {fieldErrors.email ? (
               <span className="farm-form__gap">{fieldErrors.email}</span>
             ) : null}

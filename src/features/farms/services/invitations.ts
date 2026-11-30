@@ -17,6 +17,7 @@
  * @author Cristian Deysdayr Jimenez
  */
 
+import { EMAIL_MAX } from "../../../limits.ts";
 import { isApiError } from "../../../services/api/client.ts";
 import type {
   FarmInvitation,
@@ -60,7 +61,9 @@ export function validateInvitationForm(
   const errors: InvitationFormErrors = {};
   const trimmed = email.trim();
   if (!trimmed) errors.email = "Escribe el correo de la persona invitada.";
-  else if (trimmed.length > 25) errors.email = "El correo no puede superar 25 caracteres.";
+  else if (trimmed.length > EMAIL_MAX) {
+    errors.email = `El correo no puede superar ${EMAIL_MAX} caracteres.`;
+  }
   else if (!EMAIL_SHAPE.test(trimmed)) errors.email = "Escribe un correo válido.";
   if (!role || !INVITATION_ROLES.includes(role)) errors.role = "Elige el rol de la invitación.";
   return errors;

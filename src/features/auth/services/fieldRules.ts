@@ -6,6 +6,7 @@
  * @author Cristian Deysdayr Jimenez
  */
 
+import { EMAIL_MAX } from "../../../limits.ts";
 import { passwordRules } from "./passwordRules.ts";
 
 export const ACCOUNT_MAX = {
@@ -13,7 +14,7 @@ export const ACCOUNT_MAX = {
   lastName: 25,
   identification: 15,
   phone: 15,
-  mail: 25,
+  mail: EMAIL_MAX,
   password: 25,
   loginPassword: 25,
 } as const;
