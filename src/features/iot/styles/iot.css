@@ -924,25 +924,25 @@
 
 .iot-spark__line {
   fill: none;
-  stroke: var(--emerald);
+  stroke: var(--action);
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
 .iot-spark__fade-start {
-  stop-color: var(--emerald);
+  stop-color: var(--action);
   stop-opacity: 0.18;
 }
 
 .iot-spark__fade-end {
-  stop-color: var(--emerald);
+  stop-color: var(--action);
   stop-opacity: 0;
 }
 
 .iot-spark__dot {
   fill: var(--card);
-  stroke: var(--emerald);
+  stroke: var(--action);
   stroke-width: 1.6;
 }
 
@@ -1060,7 +1060,7 @@
   width: 8px;
   height: 8px;
   border-radius: 999px;
-  background: var(--emerald);
+  background: var(--action);
 }
 
 .iot-evolution__plot {
@@ -1093,7 +1093,7 @@
 
 .iot-evolution__line {
   fill: none;
-  stroke: var(--emerald);
+  stroke: var(--action);
   stroke-width: 2.4;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -1101,7 +1101,7 @@
 
 .iot-evolution__dot {
   fill: var(--card);
-  stroke: var(--emerald);
+  stroke: var(--action);
   stroke-width: 2;
 }
 
@@ -1131,13 +1131,13 @@
 }
 
 .iot-trend__area {
-  fill: color-mix(in srgb, var(--leaf) 18%, transparent);
+  fill: color-mix(in srgb, var(--action) 18%, transparent);
   stroke: none;
 }
 
 .iot-trend__line {
   fill: none;
-  stroke: var(--leaf);
+  stroke: var(--action);
   stroke-width: 2.4;
   stroke-linejoin: round;
   stroke-linecap: round;
