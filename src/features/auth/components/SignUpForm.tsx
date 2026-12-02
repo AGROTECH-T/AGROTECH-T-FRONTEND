@@ -66,7 +66,7 @@ export function SignUpForm({ onSignIn, onSuccess }: Readonly<Props>) {
       reviewField("correo", next.correo),
       reviewField("contraseña", next.password),
     ].filter(Boolean);
-    if (!terms) failed.push("Acepta los términos y condiciones para crear la cuenta.");
+    if (!terms) failed.push("Acepta la política de tratamiento de datos para crear la cuenta.");
     if (failed.length) {
       notices.push(failed, "warn");
       return;
@@ -124,10 +124,10 @@ export function SignUpForm({ onSignIn, onSuccess }: Readonly<Props>) {
             checked={terms}
             onChange={(event) => setTerms(event.target.checked)}
           />
-          <span>Acepto los</span>
+          <span>Acepto la</span>
         </label>
         <button type="button" onClick={() => setPolicy(true)}>
-          términos y condiciones
+          política de tratamiento de datos
         </button>
         <span className="signup-required" title="Obligatorio">
           *<span className="visually-hidden"> obligatorio</span>

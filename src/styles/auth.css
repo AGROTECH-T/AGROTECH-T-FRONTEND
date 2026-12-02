@@ -325,13 +325,105 @@ p { margin: 0; line-height: 1.45; }
 .policy-text {
   display: flex;
   flex-direction: column;
+  gap: 14px;
+  padding-bottom: 8px;
+}
+.policy-lead {
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+.policy-updated {
+  margin: 0;
+  color: var(--moss);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.policy-index {
+  margin: 4px 0 0;
+  color: var(--moss);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.policy-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.policy-nav button {
+  display: flex;
   gap: 10px;
+  border: 0;
+  border-radius: 10px;
+  padding: 6px 8px;
+  color: var(--ink);
+  background: transparent;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.policy-nav button span {
+  color: var(--moss);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+}
+.policy-nav button:hover { background: var(--field); }
+.policy-text section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  scroll-margin-top: 12px;
+  padding-top: 6px;
 }
 .policy-text h3 {
-  margin: 8px 0 0;
-  font-size: 1rem;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0;
+  font-size: 1.05rem;
 }
-.policy-text p { color: var(--ink); }
+.policy-text h3 span {
+  color: var(--moss);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.95rem;
+}
+.policy-text code {
+  padding: 0 4px;
+  border-radius: 6px;
+  background: var(--field);
+  font-size: 0.84em;
+}
+.policy-table-wrap { overflow-x: auto; }
+.policy-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+.policy-table th,
+.policy-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.policy-table th {
+  color: var(--moss);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.policy-text p,
+.policy-text li { color: var(--ink); line-height: 1.5; }
+.policy-text p { margin: 0; }
+.policy-text ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
 .field-box { position: relative; display: block; }
 .field-box svg {
   position: absolute;

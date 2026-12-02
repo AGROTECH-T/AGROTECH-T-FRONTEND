@@ -49,13 +49,13 @@ export function CookieNotice() {
           </button>
         </header>
         <p>
-          Este sitio no usa cookies de seguimiento ni de publicidad. Solo guarda
-          en este navegador lo necesario para la sesión y para volver a abrir
-          tu inventario.
+          AGROTECH-T no usa cookies de seguimiento ni de publicidad. En este
+          navegador solo queda lo necesario para la sesión, el inventario de
+          este equipo y este aviso.
         </p>
         <div className="cookie-notice__actions">
           <button type="button" className="cookie-notice__more" onClick={() => setMore(true)}>
-            Más información
+            Ver la política
           </button>
           <button type="button" className="cookie-notice__ok" onClick={close}>
             Entendido
