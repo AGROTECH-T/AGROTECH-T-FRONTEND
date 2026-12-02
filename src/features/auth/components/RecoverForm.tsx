@@ -2,7 +2,7 @@
  * Recuperación de contraseña.
  *
  * Propósito: pedir el código y fijar una clave nueva.
- * Contexto: correo, WhatsApp o mensaje de texto. Solo uno a la vez.
+ * Contexto: el código sale solo por correo. El mensaje de texto no está disponible.
  * @author Cristian Deysdayr Jimenez
  */
 
@@ -26,7 +26,6 @@ type Props = {
  */
 export function RecoverForm({ onDone, onBack }: Readonly<Props>) {
   const [identification, setIdentification] = useState("");
-  const [method, setMethod] = useState<"correo" | "whatsapp" | "sms">("correo");
   const [sent, setSent] = useState(false);
   const [gap, setGap] = useState("");
   const [pending, setPending] = useState(false);
@@ -41,7 +40,7 @@ export function RecoverForm({ onDone, onBack }: Readonly<Props>) {
     }
     setPending(true);
     try {
-      await postJson("/api/v1/auth/password/recovery/", { identification, method });
+      await postJson("/api/v1/auth/password/recovery/", { identification, method: "correo" });
       setSent(true);
       return true;
     } catch (cause) {
@@ -113,12 +112,7 @@ export function RecoverForm({ onDone, onBack }: Readonly<Props>) {
       {onBack ? <BackButton onClick={onBack} /> : null}
       <h2 id="recover-title">Recuperar acceso</h2>
       <TextField id="recover-id" label="N.º de identificación" icon="user" placeholder="1234567890" max={ACCOUNT_MAX.identification} value={identification} autoComplete="username" message={gap} onChange={(value) => { setIdentification(value); setGap(typedMessage("identification", value)); }} />
-      <fieldset className="choices">
-        <legend>Enviar código por</legend>
-        <label><input type="radio" name="method" checked={method === "correo"} onChange={() => setMethod("correo")} /> Correo</label>
-        <label><input type="radio" name="method" checked={method === "whatsapp"} onChange={() => setMethod("whatsapp")} /> WhatsApp</label>
-        <label><input type="radio" name="method" checked={method === "sms"} onChange={() => setMethod("sms")} /> Mensaje de texto</label>
-      </fieldset>
+      <p className="hint">El código llega al correo de la cuenta.</p>
       <button type="submit" className="solid" disabled={pending}>Enviar código</button>
       <NoticeStack items={notices.items} onClose={notices.close} />
     </form>
